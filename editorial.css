@@ -1,0 +1,80 @@
+/* Editorial trial only. The public portfolio keeps its own styles. */
+.trial-original {
+  justify-self: end; min-height: 44px; display: inline-flex; align-items: center;
+  font-size: .9rem; text-decoration: underline; text-underline-offset: .32em;
+}
+#works { padding: clamp(6rem,12vh,9rem) max(6vw,3.5rem) 4.5rem; }
+.collection { max-width: 90rem; }
+#works .collection-head h1 { font-size: clamp(1.45rem,2.1vw,2.35rem); }
+.collection-head small { letter-spacing: .13em; }
+.project-nav { margin: .55rem 0 1.2rem; }
+.case-page.featured { grid-template-columns: minmax(0, .94fr) minmax(0,1.12fr); gap: clamp(1rem,3vw,4rem); }
+.case-page[data-case=dayforge] {
+  color: #34291e; background: radial-gradient(ellipse at 79% 47%,#e6dbc4,transparent 43%),#f9f6ec;
+  border-top: 1px solid #9a896c; border-bottom: 1px solid #c8bea9;
+  padding: clamp(1.3rem,3.5vw,3.7rem) clamp(1.5rem,4.7vw,5.5rem);
+}
+#works #title-dayforge { font: italic 400 clamp(4.9rem,8.3vw,9.5rem)/.99 "Instrument Serif",Georgia,serif; letter-spacing: -.035em; }
+#works .case-copy .case-kind { font-size: .9rem; line-height: 1.6; font-weight: 500; letter-spacing: .12em; margin-bottom: 1rem; }
+#works .design-question { font: 500 clamp(1.25rem,2vw,2.1rem)/1.65 "Songti SC","STSong","SimSun",serif; margin: 1.35rem 0 1.8rem; max-width: 13em; text-wrap: balance; }
+.case-actions { display: flex; gap: .65rem 1.25rem; align-items: center; flex-wrap: wrap; }
+.case-actions .training-play { width: auto; min-width: 0; min-height: 46px; padding: .7rem 1.3rem; background: #46351f; color: #fffbee; }
+.case-report { font-size: .9rem; }
+[data-case=dayforge] .case-interaction.ready { --screen-width: clamp(9rem,min(45%,24vh),16rem); }
+[data-case=dayforge] .ready .case-plates { padding-block: .75rem 1.1rem; }
+[data-case=dayforge] .ready figure[data-position=before] { --offset: -29%; }
+[data-case=dayforge] .ready figure[data-position=after] { --offset: 29%; }
+[data-case=dayforge] .ready figure:not([data-position=current]) .screen-preview {
+  opacity: .54; filter: saturate(.15);
+}
+[data-case=dayforge] .ready figure[data-position=current] .screen-preview { box-shadow: 0 1.1rem 2rem -.8rem #604b3361, 0 0 0 1px #b7a98b70; }
+.training-steps { border-top: 1px solid #a99a814f; gap: .3rem; }
+.training-steps button { font-size: .85rem; }
+.case-page[data-case=film] { 
+  color: #f4f4ea; background: radial-gradient(ellipse at 70% 40%,#27454c 0,transparent 56%),#12262c;
+  padding: clamp(1.5rem,3.8vw,4rem) clamp(1.4rem,3.9vw,4.5rem);
+}
+#works #title-film { font: 500 clamp(3.1rem,5.2vw,6rem)/1.2 "Songti SC","STSong","SimSun",serif; letter-spacing: .06em; }
+[data-case=film] .case-interaction { border-block: 1px solid #b3cbcb40; padding: .3rem 0; }
+[data-case=film] .case-interaction.ready { --screen-width: clamp(9rem,min(50%,24vh),16rem); }
+[data-case=film] .ready .film-stage { padding-block: 1rem; background: linear-gradient(90deg,#0d212580,transparent 45%,#0d212580); }
+[data-case=film] .ready figure[data-position=after] { --offset: 108%; }
+[data-case=film] .ready figure[data-position=before] { --offset: -108%; }
+[data-case=film] .ready .case-plates figure:not([data-position=current]) { opacity: .22; }
+[data-case=film] .ready .case-plates figure[data-position^=far] { opacity: 0; }
+.film-controls { width: 100%; padding: .45rem .2rem; }
+.film-caption strong, .film-caption span[data-copy^=scene] { display: inline; font-size: .88rem; }
+.film-caption span[data-copy^=scene]::before { content: " · "; }
+.film-controls button { border-color: transparent; }
+#profile .spread { grid-template-columns: 1fr 1.02fr; gap: clamp(1.5rem,5vw,6rem); }
+.design-note { border-block: 1px solid #809a974d; padding-block: 1.25rem; }
+.design-note h3 { font: 500 clamp(1.3rem,2.2vw,2.2rem)/1.5 "Songti SC","SimSun",serif; margin: 0; }
+.design-note p { margin: .65rem 0 1.1rem; }
+.note-details { display: grid; grid-template-columns: 1fr 1fr; gap: .65rem; }
+.note-details figure { margin: 0; min-width: 0; }
+.note-details { max-width: 27rem; }
+.note-details img, .layout-sketch { width: 100%; aspect-ratio: 430 / 795; height: auto; display: block; }
+.note-details img { object-fit: cover; object-position: center 36%; }
+.note-details .screen-preview { border-radius: .6rem; box-shadow: none; border: 1px solid #af9f784d; }
+.layout-sketch { padding: 19% 9% 12%; border: 1px dashed #859793; border-radius: .6rem;
+  background: #e5ebe6; display: flex; flex-direction: column; justify-content: space-evenly; gap: 8%; }
+.layout-sketch i { flex: 1; background: #f6f8f4; border: 1px solid #acb9b3; border-radius: .24rem; position: relative; }
+.layout-sketch i::after { content: ''; display: block; margin: 10% 8%; width: 36%; height: 2px; background: #9aaba4; }
+.note-details figcaption { margin-top: .45rem; font-size: .85rem; }
+@media (hover:hover) { .trial-original:hover { font-weight: 700; } }
+@media (max-width: 700px) {
+  #works { padding: 84px 3.1rem 3.5rem 1rem; }
+  .case-page.featured, #profile .spread { grid-template-columns: minmax(0,1fr); }
+  .case-page.featured { padding: 1.15rem .95rem; gap: .9rem; }
+  #works #title-dayforge { font-size: clamp(3.25rem,14vw,5rem); }
+  #works .case-copy .case-kind { margin-bottom: .4rem; font-size: .84rem; }
+  #works .design-question { margin: .55rem 0 .85rem; font-size: 1.15rem; max-width: none; }
+  .case-actions { gap: .35rem .75rem; }
+  .case-actions .training-play { padding-inline: .9rem; }
+  [data-case=dayforge] .case-interaction.ready { --screen-width: min(60%,10.5rem); }
+  [data-case=film] .case-interaction.ready { --screen-width: min(65%,12rem); }
+  .film-caption span[data-copy^=scene] { display: block; }
+  .film-caption span[data-copy^=scene]::before { content: none; }
+  .training-steps { gap: 0; }
+  .trial-original { font-size: .83rem; }
+}
