@@ -1,0 +1,73 @@
+@view-transition { navigation: auto; }
+
+:root {
+  --foam-height: min(33.333vw, 46vh);
+  --rise-time: 1450ms;
+  --rise-curve: cubic-bezier(.34,.08,.28,.98);
+  --mask-start: 0%;
+  --mask-end: 100%;
+  --mask-direction: to bottom;
+  --foam-start: 100vh;
+  --foam-end: -100%;
+}
+:root.tide-return {
+  --mask-start: 100%;
+  --mask-end: 0%;
+  --mask-direction: to top;
+  --foam-start: -100%;
+  --foam-end: 100vh;
+}
+.foam-line {
+  position: fixed;
+  pointer-events: none;
+  inset: 0 0 auto;
+  height: var(--foam-height);
+  z-index: 100;
+  view-transition-name: foam-line;
+  opacity: .26;
+}
+.foam-line i {
+  position: absolute;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  border: 1.3px solid #70b3c9;
+  background:
+    radial-gradient(ellipse 13% 6% at 30% 18%, white 12%, transparent 94%),
+    radial-gradient(ellipse 8% 4% at 70% 85%, white 10%, transparent 92%),
+    radial-gradient(circle at 44% 40%, #e9ffff12 32%, #72cdd834 62%, #c3b6efaa 85%, #efffff 97%);
+  box-shadow: inset 2px 3px 4px #fff, inset -2px -3px 6px #5688b9c9, 0 1px 2px #377e8e85;
+  animation: foam-wobble var(--period) ease-in-out var(--delay) infinite alternate;
+}
+@keyframes foam-wobble {
+  0% { transform: translate(-4%, 3%) rotate(-4deg) scale(.99,1.02); }
+  38% { transform: translate(4%, -6%) rotate(2deg) scale(1.04,.98); }
+  73% { transform: translate(-2%, -2%) rotate(-1deg) scale(.98,1.03); }
+  100% { transform: translate(5%, 5%) rotate(4deg) scale(1.01,.99); }
+}
+@keyframes tide-reveal {
+  from { mask-position: center var(--mask-start); }
+  to { mask-position: center var(--mask-end); }
+}
+@keyframes foam-rise {
+  from { transform: translateY(var(--foam-start)); }
+  to { transform: translateY(var(--foam-end)); }
+}
+html.tide-crossing::view-transition-group(root),
+html.tide-crossing::view-transition-image-pair(root),
+html.tide-crossing::view-transition-old(root) { animation: none; }
+html.tide-crossing::view-transition-old(root),
+html.tide-crossing::view-transition-new(root) { mix-blend-mode: normal; }
+html.tide-crossing::view-transition-new(root),
+.tide-preview {
+  /* The midpoint of the traveling alpha ramp follows the center of the foam. */
+  mask-image: linear-gradient(var(--mask-direction), transparent calc(50% - var(--foam-height) * .34), black calc(50% + var(--foam-height) * .34));
+  mask-size: 100% calc(200% + var(--foam-height));
+  mask-repeat: no-repeat;
+  animation: tide-reveal var(--rise-time) var(--rise-curve) both;
+}
+html.tide-crossing::view-transition-group(foam-line),
+.foam-line.fallback { animation: foam-rise var(--rise-time) var(--rise-curve) both; }
+html.tide-crossing::view-transition-group(foam-line) { z-index: 5; }
+html.tide-crossing::view-transition-new(foam-line) { animation: none; }
+.tide-preview { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; z-index: 99; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
