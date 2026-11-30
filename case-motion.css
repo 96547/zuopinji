@@ -1,0 +1,73 @@
+.case-interaction { min-width: 0; width: 100%; }
+.case-interaction [hidden] { display: none; }
+.case-interaction.ready { --screen-width: min(45%, 13.1rem); }
+[data-case=film] .case-interaction.ready { --screen-width: min(52%, 13.6rem); }
+.ready .case-plates {
+  position: relative; display: grid; grid-template-columns: var(--screen-width);
+  justify-content: center; align-items: center; width: 100%; max-width: none;
+  gap: 0; padding: 1.15rem 0 1.35rem; overflow: hidden; isolation: isolate;
+  scroll-snap-type: none;
+}
+.ready .case-plates figure {
+  grid-area: 1 / 1; width: 100%; margin: 0; opacity: .36;
+  transform: translateX(var(--offset)) scale(.78);
+  transition: transform .46s cubic-bezier(.22,.8,.23,1), opacity .38s ease;
+  pointer-events: none;
+}
+.ready figure[data-position=before] { --offset: -80%; }
+.ready figure[data-position=after] { --offset: 80%; }
+.ready figure[data-position=far] { --offset: 115%; opacity: 0; }
+.ready figure[data-position=far-before] { --offset: -115%; opacity: 0; }
+.ready .case-plates figure[data-position=current] {
+  transform: none; opacity: 1; z-index: 1; pointer-events: auto;
+}
+.ready .screen-preview { position: relative; container-type: inline-size; }
+.ready .screen-preview:hover img { transform: none; }
+.ready .screen-preview:focus-visible { outline-offset: 0; outline-style: solid; }
+.ready .case-plates figcaption { display: none; }
+.training-controls, .film-controls { display: grid; justify-items: center; gap: .8rem; }
+.training-steps { display: flex; justify-content: center; flex-wrap: wrap; }
+.training-steps button, .film-controls button, .training-play { 
+  font: inherit; color: inherit; background: transparent; cursor: pointer;
+  min-height: 44px; touch-action: manipulation;
+}
+.training-steps button { font-size: .88rem; border: 0; padding: .4rem .6rem; }
+.training-steps button[aria-pressed=true] { text-decoration: underline; text-underline-offset: .42em; font-weight: 700; }
+.training-play {
+  display: inline-flex; align-items: center; justify-content: center; gap: .65rem;
+  min-width: 11.6rem; padding: .7rem 1.3rem; border: 1px solid #46341f; border-radius: 2rem;
+  background: #3f301e; color: #fff9e9; font-weight: 650;
+}
+.training-play::before { content: ''; width: 0; height: 0; border-block: .3rem solid transparent; border-left: .47rem solid currentColor; }
+.training-play[aria-disabled=true] { cursor: progress; }
+.training-play [hidden] { display: none; }
+.timer-overlay {
+  position: absolute; top: 59.3%; left: 29%; width: 42%; height: 15%; display: grid; place-items: center;
+  background: #fffbef; color: #402c14; font: bold 12cqw/1 Georgia,serif; font-variant-numeric: tabular-nums;
+}
+.timer-overlay::before { content: ''; position: absolute; width: 80%; aspect-ratio: 1; border-radius: 50%;
+  background: conic-gradient(#94631e var(--progress),#ddcfaa 0);
+  -webkit-mask: radial-gradient(closest-side, transparent 92%, black 94%); mask: radial-gradient(closest-side, transparent 92%, black 94%);
+}
+.reward-value { position: absolute; top: 55.5%; height: 3.4%; display: grid; align-items: center; text-align: left;
+  background: #fff; color: #402c14; font: bold 4.9cqw/1 Georgia,serif; font-variant-numeric: tabular-nums;
+}
+.reward-xp { left: 28%; width: 16%; } .reward-points { left: 71%; width: 14%; }
+.ready .film-stage { touch-action: pan-y pinch-zoom; user-select: none; }
+.film-controls { grid-template-columns: auto minmax(0,1fr) auto; align-items: center;
+  width: min(100%, 24rem); margin: auto; gap: .55rem; }
+.film-controls button { border: 1px solid #a4b9bb88; border-radius: 50%; width: 44px; font-size: 1.35rem; }
+.film-controls button:disabled { opacity: .3; cursor: default; }
+.film-caption { text-align: center; line-height: 1.5; }
+.film-caption strong, .film-caption span[data-copy^=scene] { display: block; }
+.film-caption span[data-copy^=scene] { margin-top: .2rem; font-size: .88rem; color: #cbd7d8; }
+.interaction-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (hover:hover) {
+  .training-play:hover, .training-steps button:hover, .film-controls button:enabled:hover { scale: 1.045; font-weight: 750; }
+}
+@media (max-width:700px) {
+  .case-interaction.ready { --screen-width: min(65%, 12.5rem); }
+  [data-case=film] .case-interaction.ready { --screen-width: min(70%, 13rem); }
+  .training-steps button { padding-inline: .4rem; }
+}
+@media (prefers-reduced-motion:reduce) { .ready .case-plates figure { transition: none; } }
